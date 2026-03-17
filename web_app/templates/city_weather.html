@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ weather_data.name if weather_data else "City Weather" }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+<a href="{{ url_for('index') }}" class="back-link">⬅ Back</a>
+
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% elif weather_data %}
+            <div class="weather-card">
+                <h2>{{ weather_data['name'] }} <img src="{{ icon_url }}" alt="icon"></h2>
+                <p>Temperature: {{ weather_data['main']['temp'] }}°C</p>
+                <p>Weather: {{ weather_data['weather'][0]['description'] }}</p>
+                <p>Humidity: {{ weather_data['main']['humidity'] }}%</p>
+                <a href="{{ url_for('add_favorite', city=weather_data['name']) }}">Add to Favorites</a>
+            </div>
+
+            <h3>📊 5-Day Forecast</h3>
+            <div class="forecast-container">
+                {% for day in forecast_list %}
+                <div class="forecast-card">
+                    <h4>{{ day.date }}</h4>
+                    <img src="{{ day.icon }}" alt="icon">
+                    <p>{{ day.temp }}°C</p>
+                    <p>{{ day.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No data available.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

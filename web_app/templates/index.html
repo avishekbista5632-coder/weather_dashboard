@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌦️ Weather Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🌦️ Weather Dashboard</h1>
+
+        <!-- Search form -->
+        <form method="POST">
+            <input type="text" name="city" placeholder="Enter city name" required>
+            <button type="submit">🔍 Search</button>
+        </form>
+
+        <!-- Search history -->
+        {% if search_history %}
+        <div class="search-history">
+            <h3>🔍 Recent Searches</h3>
+            {% for city in search_history %}
+            <div class="card">
+                <a href="{{ url_for('city_weather', city=city) }}" class="city-link">{{ city }}</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Favorite cities -->
+        {% if favorites %}
+        <div class="favorites">
+            <h3>🌍 Favorite Cities</h3>
+            {% for city in favorites %}
+            <div class="card">
+                <a href="{{ url_for('city_weather', city=city) }}" class="city-link">{{ city }}</a>
+                <a href="{{ url_for('remove_favorite', city=city) }}" class="remove">🧹</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        
+</body>
+</html>
